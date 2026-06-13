@@ -4,7 +4,7 @@
 
 ```
 Local:      http://localhost:8000
-Production: https://second-life-commerce-api.onrender.com
+Production: https://second-life-commerce-backend.onrender.com
 ```
 
 - CORS is fully open — call from any origin, no proxy needed

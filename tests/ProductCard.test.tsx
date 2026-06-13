@@ -22,6 +22,7 @@ describe('ProductCard', () => {
     
     expect(screen.getByText('Test Earbuds')).toBeInTheDocument()
     expect(screen.getByText('1,299')).toBeInTheDocument()
-    expect(screen.getByText('92% Purchase Confidence')).toBeInTheDocument()
+    // Confidence badge intentionally removed from homepage cards
+    expect(screen.getByText('prime')).toBeInTheDocument()
   })
 })
