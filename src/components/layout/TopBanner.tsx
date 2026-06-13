@@ -65,7 +65,7 @@ export default function TopBanner() {
           </Link>
 
           {/* Returns & Orders */}
-          <Link href="/orders" className="py-1 px-2 border border-transparent hover:border-white rounded-sm hidden lg:block" id="nav-orders">
+          <Link href="/returns" className="py-1 px-2 border border-transparent hover:border-white rounded-sm hidden lg:block" id="nav-orders">
             <span className="text-xxs text-[#CCCCCC] block leading-tight">Returns</span>
             <span className="text-sm-amz font-bold text-white block leading-tight">& Orders</span>
           </Link>

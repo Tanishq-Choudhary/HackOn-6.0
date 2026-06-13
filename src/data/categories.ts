@@ -26,7 +26,7 @@ export const banners: Banner[] = [
   },
   {
     id: "banner-4",
-    image: "/images/banners/banner-4.jpg",
+    image: "/images/banners/banner-2.jpg",
     alt: "Second Life Commerce — Sustainable Shopping",
     link: "/",
   },

@@ -108,10 +108,7 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         )}
 
-        {/* Purchase Confidence - the key differentiator */}
-        <div className="mt-2">
-          <ConfidenceBadge score={product.confidenceScore} />
-        </div>
+        {/* Purchase Confidence removed from grid to not discourage clicks */}
       </div>
     </Link>
   );
