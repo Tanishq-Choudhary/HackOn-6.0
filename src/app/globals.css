@@ -3,25 +3,170 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #EAEDED;
+  --foreground: #0F1111;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Amazon Ember", Arial, sans-serif;
+  color: #0F1111;
+  background-color: #EAEDED;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Amazon-style link */
+a {
+  color: #007185;
+  text-decoration: none;
+}
+a:hover {
+  color: #C7511F;
+  text-decoration: underline;
+}
+
+/* Amazon yellow button */
+.btn-amz-yellow {
+  background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+  border: 1px solid #a88734;
+  border-radius: 3px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #111;
+  text-align: center;
+  display: inline-block;
+}
+.btn-amz-yellow:hover {
+  background: linear-gradient(to bottom, #f5d78e, #eeb933);
+}
+
+/* Amazon orange button (Buy Now) */
+.btn-amz-orange {
+  background: linear-gradient(to bottom, #f9bd4a, #f0960e);
+  border: 1px solid #a88734;
+  border-radius: 3px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #111;
+  text-align: center;
+  display: inline-block;
+}
+.btn-amz-orange:hover {
+  background: linear-gradient(to bottom, #f5a623, #e88b0a);
+}
+
+/* Amazon card */
+.amz-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 0;
+}
+
+/* Star rating */
+.star-rating {
+  color: #FFA41C;
+}
+
+/* Amazon deal badge */
+.deal-badge {
+  background: #CC0C39;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+/* Amazon Prime badge */
+.prime-badge {
+  color: #007185;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Purchase confidence badge */
+.confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #F0FAF0;
+  color: #067D62;
+  border: 1px solid #D5EDDA;
+}
+.confidence-badge.medium {
+  background: #FFF8E7;
+  color: #B8860B;
+  border-color: #F5DEB3;
+}
+.confidence-badge.low {
+  background: #FFF0F0;
+  color: #B12704;
+  border-color: #FECACA;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Amazon navigation search */
+.amz-search-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #FF9900;
+}
+
+/* Amazon skeleton loader */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* Carousel arrow buttons */
+.carousel-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.7);
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 36px;
+  color: #111;
+  transition: background 0.15s ease;
+}
+.carousel-arrow:hover {
+  background: rgba(255,255,255,0.9);
+}
+.carousel-arrow.left { left: 0; border-radius: 0 4px 4px 0; }
+.carousel-arrow.right { right: 0; border-radius: 4px 0 0 4px; }
+
+/* Green second life accent */
+.second-life-accent {
+  border-left: 3px solid #067D62;
 }
