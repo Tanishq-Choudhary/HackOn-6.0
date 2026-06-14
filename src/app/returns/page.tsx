@@ -548,22 +548,22 @@ export default function ReturnsPage() {
                     </h2>
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center gap-4 p-4 bg-[#F0FAF0] border border-[#D5EDDA] rounded-sm">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-[#F0FAF0] border border-[#D5EDDA] rounded-sm">
                       <div className="w-12 h-12 rounded-full bg-[#067D62]/10 flex items-center justify-center flex-shrink-0">
                         <FaRecycle className="text-[#067D62] text-xl" />
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 text-center sm:text-left">
                         <p className="text-sm-amz font-bold text-[#067D62]">{formatRouteName(apiRouteResult.route)}</p>
                         <p className="text-xs-amz text-[#565959] mt-0.5">Automated route driven by ML model (Confidence: {(apiRouteResult.confidence * 100).toFixed(0)}%)</p>
                       </div>
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-center sm:text-right flex-shrink-0">
                         <p className="text-xs-amz text-[#565959]">Est. Recovery</p>
                         {/* Formatting as Rupee for demo, though API returns USD relative value */}
                         <p className="text-lg font-bold text-[#067D62]">₹{Math.round(apiRouteResult.estimated_recovery_usd).toLocaleString()}</p>
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-3 gap-3">
+                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="text-center p-3 bg-[#F7F8F8] rounded-sm border border-[#EEE]">
                         <p className="text-xs-amz text-[#565959]">Your Refund</p>
                         <p className="text-base-amz font-bold text-amz-dark">₹{selectedOrder.price.toLocaleString()}</p>

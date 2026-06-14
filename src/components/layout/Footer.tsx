@@ -1,34 +1,45 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 
 const footerSections = [
   {
     title: "Get to Know Us",
-    links: ["About Amazon", "Careers", "Press Releases", "Amazon Science"],
+    links: [
+      { label: "About Amazon", href: "/" },
+      { label: "Careers", href: "/" },
+      { label: "Press Releases", href: "/" },
+      { label: "Amazon Science", href: "/" },
+    ],
   },
   {
     title: "Connect with Us",
-    links: ["Facebook", "Twitter", "Instagram"],
+    links: [
+      { label: "Facebook", href: "/" },
+      { label: "Twitter", href: "/" },
+      { label: "Instagram", href: "/" },
+    ],
   },
   {
     title: "Make Money with Us",
     links: [
-      "Sell on Amazon",
-      "Sell under Amazon Accelerator",
-      "Protect and Build Your Brand",
-      "Amazon Global Selling",
-      "Become an Affiliate",
+      { label: "Sell on Amazon", href: "/" },
+      { label: "Project Insight Dashboard", href: "/seller" },
+      { label: "Sell under Amazon Accelerator", href: "/" },
+      { label: "Protect and Build Your Brand", href: "/" },
+      { label: "Amazon Global Selling", href: "/" },
+      { label: "Become an Affiliate", href: "/" },
     ],
   },
   {
     title: "Let Us Help You",
     links: [
-      "COVID-19 and Amazon",
-      "Your Account",
-      "Returns Centre",
-      "100% Purchase Protection",
-      "Amazon App Download",
-      "Help",
+      { label: "COVID-19 and Amazon", href: "/" },
+      { label: "Your Account", href: "/" },
+      { label: "Returns Centre", href: "/returns" },
+      { label: "100% Purchase Protection", href: "/" },
+      { label: "Amazon App Download", href: "/" },
+      { label: "Help", href: "/" },
     ],
   },
 ];
@@ -53,9 +64,9 @@ export default function Footer() {
               <h4 className="font-bold text-lg-amz mb-3">{section.title}</h4>
               <ul className="space-y-2">
                 {section.links.map((link) => (
-                  <li key={link}>
-                    <Link href="/" className="text-sm-amz text-[#DDD] hover:text-white hover:underline">
-                      {link}
+                  <li key={link.label}>
+                    <Link href={link.href} className="text-sm-amz text-[#DDD] hover:text-white hover:underline">
+                      {link.label}
                     </Link>
                   </li>
                 ))}
@@ -67,9 +78,9 @@ export default function Footer() {
         {/* Divider */}
         <div className="border-t border-[#3A4553]">
           <div className="max-w-amz mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-            <div className="flex items-baseline gap-0.5">
-              <span className="text-white text-lg font-bold">amazon</span>
-              <span className="text-amz-orange text-[10px]">.in</span>
+            <div className="flex items-end mt-1">
+              <Image src="/images/logo.png" alt="Amazon Logo" width={85} height={26} className="object-contain" />
+              <span className="text-amz-orange text-[10px] ml-0.5 mb-1.5 font-bold"></span>
             </div>
             <div className="flex items-center gap-4 text-xxs text-[#999]">
               <span>Conditions of Use & Sale</span>

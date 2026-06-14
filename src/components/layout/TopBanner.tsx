@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
@@ -14,9 +15,9 @@ export default function TopBanner() {
       <div className="flex items-center px-2 sm:px-4 py-1.5 gap-2 sm:gap-3 max-w-amz mx-auto">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 flex items-center py-1 px-2 border border-transparent hover:border-white rounded-sm" id="nav-logo">
-          <div className="flex items-baseline gap-0.5">
-            <span className="text-white text-xl font-bold tracking-tight">amazon</span>
-            <span className="text-amz-orange text-[10px]">.in</span>
+          <div className="flex items-end mt-1">
+            <Image src="/images/logo.png" alt="Amazon Logo" width={85} height={26} className="object-contain" />
+
           </div>
         </Link>
 

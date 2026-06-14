@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import TopBanner from "@/components/layout/TopBanner";
-import SubNav from "@/components/layout/SubNav";
-import Footer from "@/components/layout/Footer";
+import ConditionalLayout from "@/components/layout/ConditionalLayout";
 
 export const metadata: Metadata = {
   title: "Amazon.in: Online Shopping India - Buy Mobiles, Laptops, Home Appliances | Project Insight",
@@ -19,12 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-amazon antialiased min-h-screen flex flex-col">
-        <TopBanner />
-        <SubNav />
-        <main className="flex-1 bg-amz-bg">
+        <ConditionalLayout>
           {children}
-        </main>
-        <Footer />
+        </ConditionalLayout>
       </body>
     </html>
   );
