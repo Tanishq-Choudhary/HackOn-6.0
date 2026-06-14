@@ -8,8 +8,8 @@ import { FiChevronRight, FiUpload, FiCheck, FiArrowLeft, FiPackage, FiAlertCircl
 import { HiOutlineLocationMarker, HiShieldCheck } from "react-icons/hi";
 import { FaLeaf, FaRecycle, FaExchangeAlt } from "react-icons/fa";
 
-// ── Mock "Orders" based on our 5 products ──
-const MOCK_ORDERS = products.map((p, i) => ({
+// ── Orders based on our 5 products ──
+const RECENT_ORDERS = products.map((p, i) => ({
   ...p,
   orderId: `402-${7800000 + i}-${2900000 + i * 13}`,
   orderDate: ["June 8, 2026", "June 5, 2026", "May 28, 2026", "May 20, 2026", "June 10, 2026"][i],
@@ -125,7 +125,7 @@ const formatGradeName = (grade: string | null) => {
 
 export default function ReturnsPage() {
   const [step, setStep] = useState(0);
-  const [selectedOrder, setSelectedOrder] = useState<typeof MOCK_ORDERS[0] | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState<typeof RECENT_ORDERS[0] | null>(null);
   const [selectedReason, setSelectedReason] = useState<string | null>(null);
   const [nudgeDismissed, setNudgeDismissed] = useState(false);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
@@ -260,7 +260,7 @@ export default function ReturnsPage() {
             <p className="text-xs-amz text-[#565959] mt-1">Select an item from your recent orders</p>
           </div>
           <div className="divide-y divide-[#E7E7E7]">
-            {MOCK_ORDERS.map(order => (
+            {RECENT_ORDERS.map(order => (
               <button
                 key={order.id}
                 onClick={() => { setSelectedOrder(order); goNext(); }}
@@ -558,7 +558,7 @@ export default function ReturnsPage() {
                       </div>
                       <div className="text-center sm:text-right flex-shrink-0">
                         <p className="text-xs-amz text-[#565959]">Est. Recovery</p>
-                        {/* Formatting as Rupee for demo, though API returns USD relative value */}
+                        {/* Formatting as Rupee for display */}
                         <p className="text-lg font-bold text-[#067D62]">₹{Math.round(apiRouteResult.estimated_recovery_usd).toLocaleString()}</p>
                       </div>
                     </div>

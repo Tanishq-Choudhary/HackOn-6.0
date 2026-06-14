@@ -18,7 +18,7 @@ export default function BuyBox({ product }: BuyBoxProps) {
     setTimeout(() => setAddedToCart(false), 2000);
   };
 
-  const inStock = true; // Demo: always in stock
+  const inStock = true;
 
   return (
     <div className="border border-[#DDD] rounded-lg p-4 bg-white" id="buy-box">

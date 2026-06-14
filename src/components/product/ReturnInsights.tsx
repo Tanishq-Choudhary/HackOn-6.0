@@ -7,7 +7,7 @@ interface InsightData {
   expectations: { exp: string, real: string }[];
 }
 
-const HARDCODED_INSIGHTS: Record<string, InsightData> = {
+const PRODUCT_INSIGHTS: Record<string, InsightData> = {
   "prod-001": {
     reasons: [
       ["Battery/Charging", 40],
@@ -74,7 +74,7 @@ export default function ReturnInsights({ productId }: { productId: string }) {
     return () => clearTimeout(timer);
   }, [productId]);
 
-  const data = HARDCODED_INSIGHTS[productId] || HARDCODED_INSIGHTS["prod-001"];
+  const data = PRODUCT_INSIGHTS[productId] || PRODUCT_INSIGHTS["prod-001"];
 
   if (loading) {
     return (

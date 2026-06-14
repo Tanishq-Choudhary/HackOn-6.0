@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ConditionalLayout from "@/components/layout/ConditionalLayout";
+import EvaluatorGuide from "@/components/tour/EvaluatorGuide";
 
 export const metadata: Metadata = {
   title: "Amazon.in: Online Shopping India - Buy Mobiles, Laptops, Home Appliances | Project Insight",
@@ -20,6 +21,7 @@ export default function RootLayout({
         <ConditionalLayout>
           {children}
         </ConditionalLayout>
+        <EvaluatorGuide />
       </body>
     </html>
   );

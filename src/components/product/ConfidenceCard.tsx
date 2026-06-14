@@ -77,7 +77,7 @@ function getConfidencePrediction(productId: string, variant: string, color: stri
 
     if (safeColor === "Maroon Floral" || safeColor === "default") {
       score -= 5;
-      interventions.push({ icon: <FiInfo className="text-[#565959]" />, message: "Rayon fabric is extremely breathable but requires gentle hand washing." });
+      interventions.push({ icon: <FiInfo className="text-[#565959]" />, message: "Maroon Floral is extremely breathable but requires gentle hand washing." });
     } else if (safeColor === "Navy Blue") {
       interventions.push({ icon: <FiCheckCircle className="text-amz-green" />, message: "Navy Blue holds its pattern extremely well after multiple washes." });
     }
@@ -92,7 +92,7 @@ function getConfidencePrediction(productId: string, variant: string, color: stri
   if (productId === "prod-003") { // Lamp
     let score = 85;
     let interventions = [];
-    
+
     interventions.push({ icon: <FiClock className="text-amz-link" />, message: "Compatible setup: The flexible gooseneck is highly rated by other 'Standing Desk' buyers (purchased Mar 2026)." });
 
     if (safeVariant === "Warm White (Relax)") {
@@ -135,7 +135,7 @@ function getConfidencePrediction(productId: string, variant: string, color: stri
     }
 
     const label = score >= 90 ? "Highly compatible choice" : "Compatibility risk detected";
-    return { score, label, theme: theme as "green"|"yellow", interventions };
+    return { score, label, theme: theme as "green" | "yellow", interventions };
   }
 
   // Absolute fallback for unknown products
@@ -147,14 +147,14 @@ function getConfidencePrediction(productId: string, variant: string, color: stri
   };
 }
 
-export default function ConfidenceCard({ 
-  productId, 
-  activeVariant, 
-  activeColor 
-}: { 
-  productId: string, 
+export default function ConfidenceCard({
+  productId,
+  activeVariant,
+  activeColor
+}: {
+  productId: string,
   activeVariant: string,
-  activeColor: string 
+  activeColor: string
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -204,9 +204,8 @@ export default function ConfidenceCard({
 
         <div className="mt-2 h-[6px] bg-white/60 rounded-full overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-700 ease-out ${
-              data.theme === "green" ? "bg-[#067D62]" : "bg-[#B8860B]"
-            }`}
+            className={`h-full rounded-full transition-all duration-700 ease-out ${data.theme === "green" ? "bg-[#067D62]" : "bg-[#B8860B]"
+              }`}
             style={{ width: `${data.score}%` }}
           />
         </div>

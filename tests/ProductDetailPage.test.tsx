@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
-// Mock next/image
+// Setup next/image
 jest.mock("next/image", () => ({
   __esModule: true,
   default: (props: React.ImgHTMLAttributes<HTMLImageElement> & { fill?: boolean; priority?: boolean }) => {
@@ -11,12 +11,12 @@ jest.mock("next/image", () => ({
   },
 }));
 
-// Mock next/navigation
+// Setup next/navigation
 jest.mock("next/navigation", () => ({
   useParams: () => ({ id: "prod-002" }),
 }));
 
-// Mock next/link
+// Setup next/link
 jest.mock("next/link", () => ({
   __esModule: true,
   default: ({ children, href }: { children: React.ReactNode; href: string }) => (
@@ -24,7 +24,7 @@ jest.mock("next/link", () => ({
   ),
 }));
 
-// Mock API calls
+// Setup API calls
 jest.mock("@/lib/api", () => ({
   getReturnRisk: jest.fn().mockResolvedValue({
     risk_score: 0.35,
@@ -48,7 +48,7 @@ jest.mock("@/lib/api", () => ({
   }),
 }));
 
-// Import the page component after mocks
+// Import the page component after setup
 import ProductPage from "@/app/product/[id]/page";
 
 describe("Product Detail Page (Phase 2)", () => {

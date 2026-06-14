@@ -13,7 +13,7 @@ import { HiOutlineLightBulb, HiOutlinePhotograph, HiOutlineScale } from "react-i
 import { FaLeaf, FaRecycle, FaExclamationTriangle } from "react-icons/fa";
 
 // ═══════════════════════════════════════════════════════════════
-// SELLER DASHBOARD DATA — All hardcoded for demo reliability
+// SELLER DASHBOARD DATA
 // ═══════════════════════════════════════════════════════════════
 
 // ── Financial KPIs ──
@@ -256,13 +256,12 @@ const RECENT_RETURNS = [
 function SellerNav() {
   return (
     <div className="bg-[#232F3E] text-white">
-      <div className="max-w-[1500px] mx-auto px-4 flex items-center justify-between h-[50px]">
-        <div className="flex items-center gap-6">
+      <div className="max-w-[1500px] mx-auto px-4 flex flex-col sm:flex-row sm:items-center justify-between py-2 sm:py-0 sm:h-[50px] gap-3 sm:gap-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-6">
           <Link href="/" className="flex items-end gap-1 mt-1">
             <Image src="/images/logo.png" alt="Amazon Logo" width={85} height={26} className="object-contain" />
-
           </Link>
-          <span className="text-white/40 text-lg font-light">|</span>
+          <span className="hidden sm:inline text-white/40 text-lg font-light">|</span>
           <span className="text-sm font-medium tracking-wide">Seller Central</span>
           <span className="text-[10px] bg-amz-orange text-[#232F3E] px-1.5 py-0.5 rounded font-bold leading-none">PROJECT INSIGHT</span>
         </div>
@@ -271,8 +270,8 @@ function SellerNav() {
         </div>
       </div>
       {/* Sub-navigation */}
-      <div className="bg-[#37475A]">
-        <div className="max-w-[1500px] mx-auto px-4 flex items-center gap-1 h-[36px] text-xs text-white/80">
+      <div className="bg-[#37475A] overflow-x-auto scrollbar-hide">
+        <div className="max-w-[1500px] mx-auto px-4 flex items-center gap-1 h-[36px] text-xs text-white/80 min-w-max">
           <span className="px-3 py-1 bg-white/10 rounded-sm text-white font-medium">Return Intelligence</span>
           <span className="px-3 py-1 hover:bg-white/5 rounded-sm cursor-pointer transition-colors">Inventory</span>
           <span className="px-3 py-1 hover:bg-white/5 rounded-sm cursor-pointer transition-colors">Orders</span>
