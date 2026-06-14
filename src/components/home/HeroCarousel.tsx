@@ -45,7 +45,7 @@ export default function HeroCarousel() {
       </div>
 
       {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-[100px] bg-gradient-to-t from-amz-bg to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 h-[120px] sm:h-[180px] md:h-[280px] lg:h-[380px] bg-gradient-to-t from-amz-bg to-transparent pointer-events-none" />
 
       {/* Navigation arrows */}
       <button

@@ -6,7 +6,7 @@ import { categoryCards } from "@/data/categories";
 
 export default function CategoryGrid() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4 max-w-amz mx-auto -mt-[60px] sm:-mt-[80px] md:-mt-[120px] relative z-10" id="category-grid">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4 max-w-amz mx-auto -mt-[80px] sm:-mt-[130px] md:-mt-[200px] lg:-mt-[340px] relative z-10" id="category-grid">
       {categoryCards.map((card) => (
         <div key={card.title} className="bg-white p-5" id={`cat-card-${card.title.replace(/\s+/g, "-").toLowerCase()}`}>
           <h3 className="text-xl-amz font-bold text-amz-dark mb-3">{card.title}</h3>

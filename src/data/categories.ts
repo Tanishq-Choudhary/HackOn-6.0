@@ -46,19 +46,19 @@ export const categoryCards: CategoryCard[] = [
   {
     title: "Pick up where you left off",
     items: [
-      { name: "Wireless Earbuds", image: "/images/products/prod-001.jpg", link: "/product/prod-001" },
+      { name: "Wireless Earbuds", image: "/images/products/prod-001.webp", link: "/product/prod-001" },
       { name: "Men's T-Shirt", image: "/images/products/prod-002.jpg", link: "/product/prod-002" },
       { name: "LED Desk Lamp", image: "/images/products/prod-003.jpg", link: "/product/prod-003" },
-      { name: "Bluetooth Speaker", image: "/images/products/prod-005.jpg", link: "/product/prod-005" },
+      { name: "Bluetooth Speaker", image: "/images/products/prod-005.webp", link: "/product/prod-005" },
     ],
     seeMoreLink: "/",
   },
   {
     title: "Continue shopping deals",
     items: [
-      { name: "Earbuds Deal", image: "/images/products/prod-001.jpg", link: "/product/prod-001" },
+      { name: "Earbuds Deal", image: "/images/products/prod-001.webp", link: "/product/prod-001" },
       { name: "Kurta Set", image: "/images/products/prod-004.jpg", link: "/product/prod-004" },
-      { name: "Speaker Deal", image: "/images/products/prod-005.jpg", link: "/product/prod-005" },
+      { name: "Speaker Deal", image: "/images/products/prod-005.webp", link: "/product/prod-005" },
       { name: "T-Shirt Deal", image: "/images/products/prod-002.jpg", link: "/product/prod-002" },
     ],
     seeMoreLink: "/",
@@ -67,7 +67,7 @@ export const categoryCards: CategoryCard[] = [
     title: "Keep shopping for",
     items: [
       { name: "Desk Lamp", image: "/images/products/prod-003.jpg", link: "/product/prod-003" },
-      { name: "Portable Speaker", image: "/images/products/prod-005.jpg", link: "/product/prod-005" },
+      { name: "Portable Speaker", image: "/images/products/prod-005.webp", link: "/product/prod-005" },
       { name: "Casual Tee", image: "/images/products/prod-002.jpg", link: "/product/prod-002" },
       { name: "Anarkali Kurta", image: "/images/products/prod-004.jpg", link: "/product/prod-004" },
     ],
@@ -76,8 +76,8 @@ export const categoryCards: CategoryCard[] = [
   {
     title: "Recommended for you",
     items: [
-      { name: "JBL Flip 6", image: "/images/products/prod-005.jpg", link: "/product/prod-005" },
-      { name: "boAt Airdopes", image: "/images/products/prod-001.jpg", link: "/product/prod-001" },
+      { name: "JBL Flip 6", image: "/images/products/prod-005.webp", link: "/product/prod-005" },
+      { name: "boAt Airdopes", image: "/images/products/prod-001.webp", link: "/product/prod-001" },
       { name: "Allen Solly Tee", image: "/images/products/prod-002.jpg", link: "/product/prod-002" },
       { name: "Wipro Lamp", image: "/images/products/prod-003.jpg", link: "/product/prod-003" },
     ],

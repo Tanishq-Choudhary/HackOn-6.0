@@ -204,11 +204,11 @@ export default function EvaluatorGuide() {
     return (
       <button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-[9999] w-12 h-12 bg-amz-dark text-white rounded-full flex items-center justify-center shadow-xl border-2 border-amz-orange hover:scale-110 transition-transform group"
+        className="fixed top-1/2 -translate-y-1/2 right-3 sm:right-6 z-[9999] w-11 h-11 sm:w-12 sm:h-12 bg-amz-dark text-white rounded-full flex items-center justify-center shadow-xl border-2 border-amz-orange hover:scale-110 transition-transform group"
         aria-label="Open Evaluator Guide"
       >
-        <FiHelpCircle className="text-2xl" />
-        <span className="absolute right-14 bg-amz-dark text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">
+        <FiHelpCircle className="text-xl sm:text-2xl" />
+        <span className="absolute right-14 bg-amz-dark text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity hidden sm:block">
           Open Evaluator Guide
         </span>
       </button>
@@ -216,9 +216,9 @@ export default function EvaluatorGuide() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999] w-[360px] bg-white border border-[#D5D9D9] rounded-md shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed bottom-3 right-3 left-3 sm:bottom-6 sm:left-auto sm:right-6 z-[9999] sm:w-[360px] bg-white border border-[#D5D9D9] rounded-lg sm:rounded-md shadow-2xl overflow-hidden flex flex-col max-h-[70vh] sm:max-h-none">
       {/* Header */}
-      <div className="bg-amz-dark text-white px-4 py-2.5 flex items-center justify-between border-b-[3px] border-amz-orange">
+      <div className="bg-amz-dark text-white px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between border-b-[3px] border-amz-orange">
         <div className="flex items-center gap-2">
           <div className="bg-amz-orange text-amz-dark text-[10px] font-bold px-1.5 py-0.5 rounded leading-none uppercase">
             Evaluator Guide • Step {stepNumber}/{totalSteps}
@@ -232,22 +232,22 @@ export default function EvaluatorGuide() {
       </div>
 
       {/* Content */}
-      <div className="p-5 flex-1 relative">
+      <div className="p-4 sm:p-5 flex-1 relative overflow-y-auto">
         <div className="text-xs text-[#565959] font-bold tracking-wider uppercase mb-1">
           {phase} Phase
         </div>
-        <h3 className="text-lg-amz font-bold text-amz-dark mb-2 leading-tight">
+        <h3 className="text-base sm:text-lg-amz font-bold text-amz-dark mb-1.5 sm:mb-2 leading-tight">
           {title}
         </h3>
-        <p className="text-sm-amz text-[#0F1111] leading-relaxed">
+        <p className="text-xs sm:text-sm-amz text-[#0F1111] leading-relaxed">
           {content}
         </p>
       </div>
 
       {/* Footer / Controls */}
-      <div className="bg-[#F0F2F2] px-4 py-3 flex items-center justify-between gap-2 border-t border-[#D5D9D9]">
+      <div className="bg-[#F0F2F2] px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#D5D9D9]">
         {backButton && <div>{backButton}</div>}
-        <div className="flex-1 flex items-center justify-end gap-3">
+        <div className="flex-1 flex flex-wrap items-center justify-end gap-2 sm:gap-3">
           {buttons}
         </div>
       </div>

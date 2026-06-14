@@ -121,7 +121,7 @@ const PRODUCT_RETURN_DATA = [
   {
     id: "prod-001",
     name: "boAt Airdopes 141 Bluetooth Earbuds",
-    image: "/images/products/prod-001.jpg",
+    image: "/images/products/prod-001.webp",
     price: 1299,
     unitsSold: 4820,
     unitsReturned: 386,
@@ -193,7 +193,7 @@ const PRODUCT_RETURN_DATA = [
   {
     id: "prod-005",
     name: "JBL Flip 6 Portable Bluetooth Speaker",
-    image: "/images/products/prod-005.jpg",
+    image: "/images/products/prod-005.webp",
     price: 8999,
     unitsSold: 1640,
     unitsReturned: 82,
@@ -442,19 +442,25 @@ export default function SellerDashboard() {
         <div className="flex gap-2 mb-4 overflow-x-auto pb-1 scrollbar-hide">
           {([
             { key: "overview", label: "Financial Overview" },
-            { key: "insights", label: `Listing Insights (${totalInsights})` },
+            { key: "insights", label: "Listing Insights", count: totalInsights },
             { key: "pipeline", label: "Second Life Pipeline" },
             { key: "activity", label: "Live Activity" },
-          ] as const).map(tab => (
+          ]).map(tab => (
             <button
               key={tab.key}
               onClick={() => setActiveSection(tab.key)}
-              className={`px-4 py-2 text-xs font-medium rounded-t-sm border border-b-0 transition-colors whitespace-nowrap ${activeSection === tab.key
-                  ? "bg-white text-[#0F1111] border-[#D5D9D9]"
-                  : "bg-[#F0F2F2] text-[#565959] border-transparent hover:bg-[#E3E6E6]"
+              className={`px-5 py-2 text-sm-amz font-bold rounded-sm border transition-all whitespace-nowrap flex items-center ${activeSection === tab.key
+                ? "bg-[#0F1111] text-white border-[#0F1111] shadow-md"
+                : "bg-white text-[#565959] border-[#D5D9D9] hover:bg-[#F7F8F8] hover:text-[#0F1111] shadow-sm"
                 }`}
             >
               {tab.label}
+              {"count" in tab && tab.count && (
+                <span className={`ml-2 px-1.5 py-[2px] rounded-full text-[10px] leading-none font-bold ${activeSection === tab.key ? "bg-[#E7E7E7] text-[#0F1111]" : "bg-[#B12704] text-white"
+                  }`}>
+                  {tab.count}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -526,26 +532,26 @@ export default function SellerDashboard() {
                   </div>
                   <div className="p-5 space-y-3 overflow-x-auto">
                     <div className="min-w-[400px] space-y-3">
-                    {sortedProducts.map(product => {
-                      const barColor = product.returnRate > 30 ? "#B12704" : product.returnRate > 15 ? "#C7511F" : "#067D62";
-                      return (
-                        <div key={product.id} className="flex items-center gap-3">
-                          <div className="w-[200px] text-xs text-[#0F1111] truncate flex-shrink-0">{product.name.split(" ").slice(0, 4).join(" ")}</div>
-                          <div className="flex-1 h-[20px] bg-[#F0F2F2] rounded-sm overflow-hidden relative">
-                            <div
-                              className="h-full rounded-sm transition-all duration-500"
-                              style={{ width: `${Math.min(product.returnRate * 2, 100)}%`, backgroundColor: barColor }}
-                            />
-                            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-[#0F1111]">
-                              {product.returnRate}%
-                            </span>
+                      {sortedProducts.map(product => {
+                        const barColor = product.returnRate > 30 ? "#B12704" : product.returnRate > 15 ? "#C7511F" : "#067D62";
+                        return (
+                          <div key={product.id} className="flex items-center gap-3">
+                            <div className="w-[200px] text-xs text-[#0F1111] truncate flex-shrink-0">{product.name.split(" ").slice(0, 4).join(" ")}</div>
+                            <div className="flex-1 h-[20px] bg-[#F0F2F2] rounded-sm overflow-hidden relative">
+                              <div
+                                className="h-full rounded-sm transition-all duration-500"
+                                style={{ width: `${Math.min(product.returnRate * 2, 100)}%`, backgroundColor: barColor }}
+                              />
+                              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-[#0F1111]">
+                                {product.returnRate}%
+                              </span>
+                            </div>
+                            <div className="w-[100px] text-right text-xs text-[#B12704] font-medium flex-shrink-0">
+                              -₹{(product.moneyLost / 1000).toFixed(1)}K lost
+                            </div>
                           </div>
-                          <div className="w-[100px] text-right text-xs text-[#B12704] font-medium flex-shrink-0">
-                            -₹{(product.moneyLost / 1000).toFixed(1)}K lost
-                          </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
                     </div>
                   </div>
                   <div className="px-5 py-3 border-t border-[#E7E7E7] bg-[#FAFAFA]">
@@ -804,9 +810,9 @@ export default function SellerDashboard() {
                     <div key={i} className={`flex items-center gap-4 px-5 py-3 ${item.prevented ? "bg-[#F0FAF0]/50" : "hover:bg-[#FAFAFA]"} transition-colors`}>
                       {/* Icon */}
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${item.prevented
-                          ? "bg-[#067D62]/10"
-                          : item.grade === "For Parts" ? "bg-[#FFF0F0]"
-                            : "bg-[#F0F2F2]"
+                        ? "bg-[#067D62]/10"
+                        : item.grade === "For Parts" ? "bg-[#FFF0F0]"
+                          : "bg-[#F0F2F2]"
                         }`}>
                         {item.prevented ? (
                           <FiShield className="text-[#067D62] text-sm" />
